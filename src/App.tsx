@@ -1,20 +1,47 @@
-import { Button } from "@/components/ui/button"
+import { useState } from "react"
+import { AppLayout } from "@/components/templates/AppLayout"
+import Dashboard from "@/pages/Dashboard"
+import Backtest from "@/pages/Backtest"
+import History from "@/pages/History"
+import AIInsights from "@/pages/AIInsights"
+import AIActivity from "@/pages/AIActivity"
+import MLModel from "@/pages/MLModel"
+import MacroData from "@/pages/MacroData"
+import Integration from "@/pages/Integration"
+import Notifications from "@/pages/Notifications"
 
-export function App() {
+export type Page =
+  | "dashboard"
+  | "backtest"
+  | "history"
+  | "ai-insights"
+  | "ai-activity"
+  | "ml-model"
+  | "macro-data"
+  | "integration"
+  | "notifications"
+
+function App() {
+  const [page, setPage] = useState<Page>("dashboard")
+
+  const renderPage = () => {
+    switch (page) {
+      case "dashboard":    return <Dashboard />
+      case "backtest":     return <Backtest />
+      case "history":      return <History />
+      case "ai-insights":  return <AIInsights />
+      case "ai-activity":  return <AIActivity />
+      case "ml-model":     return <MLModel />
+      case "macro-data":   return <MacroData />
+      case "integration":  return <Integration />
+      case "notifications":return <Notifications />
+    }
+  }
+
   return (
-    <div className="flex min-h-svh p-6">
-      <div className="flex max-w-md min-w-0 flex-col gap-4 text-sm leading-loose">
-        <div>
-          <h1 className="font-medium">Project ready!</h1>
-          <p>You may now add components and start building.</p>
-          <p>We&apos;ve already added the button component for you.</p>
-          <Button className="mt-2">Button</Button>
-        </div>
-        <div className="font-mono text-xs text-muted-foreground">
-          (Press <kbd>d</kbd> to toggle dark mode)
-        </div>
-      </div>
-    </div>
+    <AppLayout activePage={page} setActivePage={setPage}>
+      {renderPage()}
+    </AppLayout>
   )
 }
 
